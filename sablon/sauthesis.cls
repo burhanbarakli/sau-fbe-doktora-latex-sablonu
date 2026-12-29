@@ -273,7 +273,8 @@
   \sau@put{113.8}{\fpeval{#1+13.8}}{l}{\textbf{\sau@notmavi{(Gerekliyse)}}}%
   \sau@put{220.1}{\fpeval{#1+13.8}}{l}{#3}}
 % Juri: \juribaskani{Unvan Ad SOYAD}{Kurum}, \juridanisman{..}{..}, \juriortakdanisman{..}{..},
-% \juriuyesi{..}{..} (en fazla 3 kez: 18, 20, 22 cm). Konumlar kilavuz 3.8.3: 12/14/16/18/20/22 cm.
+% \juriuyesi{..}{..} (en fazla 3 kez). Konumlar kilavuz 3.8.3: 12/14/16/18/20/22 cm; 16 cm ortak danismanindir.
+% Ortak danisman yoksa 16 cm bos birakilmaz: uyeler Word sablonundaki gibi 16/18/20 cm'ye kayar.
 % Danisman ve ortak danisman adlari verilmezse \danisman ve \ortakdanisman kullanilir.
 \def\sau@jA{Unvan Adı SOYADI}\def\sau@jAk{Sakarya Üniversitesi}
 \def\sau@jB{\sau@ifset{danisman}{\sau@danisman}{Unvan Adı SOYADI}}\def\sau@jBk{Sakarya Üniversitesi}
@@ -303,10 +304,15 @@
   \sau@juri{351.8}{\textbf{\sau@jA}}{}{\sau@jAk}{Jüri Başkanı :}%
   \sau@juri{409.3}{\textbf{\sau@jB}\sau@not{\ (Danışman)}}{}{\sau@jBk}{Jüri Üyesi :}%
   \ifcsname sau@jortak@set\endcsname\def\sau@tmp{1}\else\sau@ifset{ortakdanisman}{\def\sau@tmp{1}}{\def\sau@tmp{\ifsau@notlar1\else0\fi}}\fi
-  \ifnum\sau@tmp=1 \sau@juri{465.2}{\textbf{\sau@jC}\sau@not{\ (Ortak Danışman)}}{}{\sau@jCk}{Jüri Üyesi :}\fi
-  \sau@juri{521.8}{\textbf{\sau@jD}}{}{\sau@jDk}{Jüri Üyesi :}%
-  \sau@juriopt{578.6}{E}%
-  \sau@juriopt{635.3}{F}%
+  \ifnum\sau@tmp=1
+    \sau@juri{465.2}{\textbf{\sau@jC}\sau@not{\ (Ortak Danışman)}}{}{\sau@jCk}{Jüri Üyesi :}%
+    \def\sau@yD{521.8}\def\sau@yE{578.6}\def\sau@yF{635.3}%
+  \else
+    \def\sau@yD{465.2}\def\sau@yE{521.8}\def\sau@yF{578.6}%
+  \fi
+  \sau@juri{\sau@yD}{\textbf{\sau@jD}}{}{\sau@jDk}{Jüri Üyesi :}%
+  \sau@juriopt{\sau@yE}{E}%
+  \sau@juriopt{\sau@yF}{F}%
   \clearpage}
 \newcommand\yazar@onaymetni{%
   \sau@onayyazar\ tarafından hazırlanan “\sau@onaybaslik” adlı tez çalışması \sau@savunmatarihi\

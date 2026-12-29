@@ -152,7 +152,7 @@ karsilastirma/       yan yana PDF, LaTeX çıktısı, denetim raporu ve araçlar
 | Seçenek | Anlamı |
 |---|---|
 | `doktora` / `yukseklisans` | Onay sayfasındaki "Doktora Tezi / Yüksek Lisans Tezi olarak kabul edilmiştir" ifadesi (kapaktaki tür `\teztipi` ile yazılır) |
-| `notlar` / `notsuz` | `notlar`: şablondaki kırmızı/mavi açıklamalar, kapaktaki not kutusu ve "(Varsa)", "(Gerekliyse)", "(OCAK 2022)" gibi örnek notlar görünür. `notsuz`: bu notlar hiç basılmaz, metin içindeki renkli yazılar siyaha döner; verilmemiş "varsa" alanları (bilim dalı, ortak danışman, 20/22 cm jüri yerleri) kalkar. **Teslimden önce `notsuz` yapın ve şablon metinlerini kendi metninizle değiştirin.** |
+| `notlar` / `notsuz` | `notlar`: şablondaki kırmızı/mavi açıklamalar, kapaktaki not kutusu ve "(Varsa)", "(Gerekliyse)", "(OCAK 2022)" gibi örnek notlar görünür. `notsuz`: bu notlar hiç basılmaz, metin içindeki renkli yazılar siyaha döner; verilmemiş "varsa" alanları (bilim dalı, ortak danışman, ikinci ve üçüncü jüri üyesi yerleri) kalkar. **Teslimden önce `notsuz` yapın ve şablon metinlerini kendi metninizle değiştirin.** |
 | `wordline` (varsayılan) / `texline` | Word satır modeli (açgözlü satır kırma, Word satır yüksekliği) ya da klasik TeX dizgisi |
 
 ## Tez bilgileri
@@ -173,6 +173,8 @@ türünden kendiliğinden oluşur (gerekirse `\onayyazar`, `\onaybaslik`, `\onay
 \juriortakdanisman{Doç. Dr. Ad SOYAD}{Sakarya Üniversitesi}   % 16 cm (verilmezse \ortakdanisman)
 \juriuyesi{Prof. Dr. Ad SOYAD}{Ankara Üniversitesi}          % 18 cm; ikinci ve üçüncü kez: 20 ve 22 cm
 ```
+
+Ortak danışman yoksa `notsuz` çıktıda 16 cm'deki yer boş kalmaz; jüri üyeleri Word şablonundaki gibi 16, 18 ve 20 cm'ye kayar.
 
 ## Yazım komutları
 
@@ -281,7 +283,8 @@ kullanır; kılavuza uymak için bunları "ve" yapın.
 - Denklem 1,5 satır aralıklı, önce ve sonra 6 nk (metin paragrafları gibi; taban çizgileri arası 26,7 bp),
   metin bloğuna ortalı, numara (3.1) sağda, normal yazı, sonunda nokta yok.
 - Dış kapak yazıları kapağın dış kenarına göre ortalı, tez başlığı 14 pt; iç kapakta tez başlığı 12 pt ve
-  yazar adının altında öğrenci numarası; onay sayfasında jüri yuvaları 12/14/16 (ortak danışman)/18/20/22 cm.
+  yazar adının altında öğrenci numarası; onay sayfasında jüri yuvaları 12/14/16 (ortak danışman)/18/20/22 cm;
+  ortak danışman yoksa 12/14/16/18/20 cm.
 - Ekler: "EK A. Ekin adı"; Şekil A.1, Tablo A.1. Özgeçmiş: "TEZDEN TÜRETİLEN YAYINLAR/SUNUMLAR".
 
 ### Sayfa numaraları
